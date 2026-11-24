@@ -45,7 +45,7 @@
         ".image-with-text__content {padding: 2rem 2rem 3rem;}",
         "@media screen and (min-width: 990px) {.image-with-text__content {padding: 4rem 4rem 4rem; }}",
         ".image-with-text__media {border: 0; /* background-color: #e1f5e4; */}",
-        "/* .image-with-text__text {font-size: calc(var(--font-body-scale) * 1.4rem);} */"
+        " /* .image-with-text__text {font-size: calc(var(--font-body-scale) * 1.4rem);} */"
       ],
       "settings": {
         "image": "shopify://shop_images/HEMPE_couplejpg_copy_1.jpg",
@@ -122,6 +122,53 @@
         "swipe_on_mobile": false,
         "padding_top": 44,
         "padding_bottom": 36
+      }
+    },
+    "subscribe_promo_hNriYp": {
+      "type": "subscribe-promo",
+      "blocks": {
+        "point_UV7zmf": {
+          "type": "point",
+          "settings": {
+            "text": "Choose every 4, 6 or 8 weeks"
+          }
+        },
+        "point_kQAD9T": {
+          "type": "point",
+          "settings": {
+            "text": "Ice or Hot, 50ml or 150ml"
+          }
+        },
+        "point_W9DrGW": {
+          "type": "point",
+          "settings": {
+            "text": "Free UK delivery"
+          }
+        },
+        "point_z86UK9": {
+          "type": "point",
+          "settings": {
+            "text": "Pause, skip or cancel anytime"
+          }
+        }
+      },
+      "block_order": [
+        "point_UV7zmf",
+        "point_kQAD9T",
+        "point_W9DrGW",
+        "point_z86UK9"
+      ],
+      "name": "Subscribe: promo",
+      "settings": {
+        "image_position": "left",
+        "eyebrow": "Subscribe & save",
+        "heading": "10% off subscriptions",
+        "button_label": "Subscribe now",
+        "button_link": "",
+        "uk_only": true,
+        "color_scheme": "scheme-d8b74ac0-1607-4212-8b75-fa581019b8ae",
+        "padding_top": 72,
+        "padding_bottom": 48
       }
     },
     "trustpilot_ULAfTw": {
@@ -813,6 +860,7 @@
     "hero_jwhgQx",
     "1fe29708-4491-4c62-a1ca-4b229f903b40",
     "featured_collection",
+    "subscribe_promo_hNriYp",
     "trustpilot_ULAfTw",
     "testimonials_38rXkQ",
     "ticker_hT7rqW",

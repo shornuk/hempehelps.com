@@ -1,0 +1,215 @@
+{%- liquid
+  assign bundle_products = section.settings.products
+  if bundle_products == blank
+    assign bundle_products = product.metafields.custom.bundle_products.value
+  endif
+
+  assign separate_total = 0
+  for bundle_product in bundle_products
+    assign separate_total = separate_total | plus: bundle_product.price
+  endfor
+  assign bundle_price = product.selected_or_first_available_variant.price
+  assign savings = separate_total | minus: bundle_price
+-%}
+
+{%- if bundle_products != blank or request.design_mode -%}
+  {{ 'component-bundle.css' | asset_url | stylesheet_tag }}
+
+  {%- style -%}
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+      padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+    }
+
+    @media screen and (min-width: 750px) {
+      .section-{{ section.id }}-padding {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+    }
+  {%- endstyle -%}
+
+  <div
+    id="BundleContents"
+    class="bundle-contents color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding"
+  >
+    <div class="page-width">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="bundle-contents__heading {{ section.settings.heading_size }}">
+          {{ section.settings.heading | escape }}
+        </h2>
+      {%- endif -%}
+      {%- if section.settings.intro != blank -%}
+        <div class="bundle-contents__intro rte">{{ section.settings.intro }}</div>
+      {%- endif -%}
+
+      {%- if bundle_products != blank -%}
+        <ul class="bundle-contents__grid bundle-contents__grid--{{ bundle_products.size | at_most: 4 }}" role="list">
+          {%- for bundle_product in bundle_products -%}
+            <li class="bundle-contents__card">
+              <a href="{{ bundle_product.url }}" class="bundle-contents__media" tabindex="-1" aria-hidden="true">
+                {%- if bundle_product.featured_image -%}
+                  {{
+                    bundle_product.featured_image
+                    | image_url: width: 900
+                    | image_tag:
+                      widths: '300, 450, 600, 900',
+                      sizes: '(min-width: 990px) 33vw, (min-width: 750px) 50vw, 100vw',
+                      loading: 'lazy',
+                      alt: bundle_product.title
+                  }}
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                {%- endif -%}
+              </a>
+
+              <div class="bundle-contents__body">
+                <h3 class="bundle-contents__title h4">
+                  <a href="{{ bundle_product.url }}">{{ bundle_product.title | escape }}</a>
+                </h3>
+
+                {%- if section.settings.show_price -%}
+                  <p class="bundle-contents__price">{{ bundle_product.price | money }}</p>
+                {%- endif -%}
+
+                {%- if section.settings.description_words > 0 -%}
+                  {%- liquid
+                    assign blurb = bundle_product.metafields.custom.seo_text.value
+                    if blurb == blank
+                      assign blurb = bundle_product.description
+                    endif
+                  -%}
+                  <p class="bundle-contents__text">
+                    {{ blurb | strip_html | truncatewords: section.settings.description_words }}
+                  </p>
+                {%- endif -%}
+
+                <a href="{{ bundle_product.url }}" class="button button--secondary bundle-contents__button">
+                  {{ section.settings.button_label | default: 'Learn more' | escape }}
+                  <span class="visually-hidden">about {{ bundle_product.title | escape }}</span>
+                </a>
+              </div>
+            </li>
+          {%- endfor -%}
+        </ul>
+
+        {%- if section.settings.show_savings and savings > 0 -%}
+          <p class="bundle-contents__savings">
+            Worth {{ separate_total | money }} bought separately. Save {{ savings | money }} with this bundle.
+          </p>
+        {%- endif -%}
+      {%- else -%}
+        <p class="bundle-contents__intro">
+          Pick products in this section, or fill the <code>custom.bundle_products</code> metafield on the bundle
+          product.
+        </p>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Bundle contents",
+  "tag": "section",
+  "class": "section",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "In this bundle"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.all.heading_size.label",
+      "options": [
+        { "value": "h2", "label": "t:sections.all.heading_size.options__1.label" },
+        { "value": "h1", "label": "t:sections.all.heading_size.options__2.label" },
+        { "value": "h0", "label": "t:sections.all.heading_size.options__3.label" }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Intro"
+    },
+    {
+      "type": "product_list",
+      "id": "products",
+      "label": "Products",
+      "limit": 12,
+      "info": "Leave empty to use the product's custom.bundle_products metafield"
+    },
+    {
+      "type": "range",
+      "id": "description_words",
+      "label": "Description length (words)",
+      "info": "Uses the SEO text metafield, falling back to the product description. Set to 0 to hide.",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    },
+    {
+      "type": "checkbox",
+      "id": "show_price",
+      "label": "Show individual prices",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_savings",
+      "label": "Show savings vs buying separately",
+      "info": "Sums each product's lowest price, so only accurate when the bundle contains one of each.",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Learn more"
+    },
+    {
+      "type": "header",
+      "content": "Section"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bundle contents"
+    }
+  ]
+}
+{% endschema %}
