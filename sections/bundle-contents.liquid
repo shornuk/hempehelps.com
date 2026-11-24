@@ -5,8 +5,8 @@
   endif
 
   assign separate_total = 0
-  for bundle_product in bundle_products
-    assign separate_total = separate_total | plus: bundle_product.price
+  for bundle_item in bundle_products
+    assign separate_total = separate_total | plus: bundle_item.price
   endfor
   assign bundle_price = product.selected_or_first_available_variant.price
   assign savings = separate_total | minus: bundle_price
@@ -45,12 +45,21 @@
 
       {%- if bundle_products != blank -%}
         <ul class="bundle-contents__grid bundle-contents__grid--{{ bundle_products.size | at_most: 4 }}" role="list">
-          {%- for bundle_product in bundle_products -%}
+          {%- for bundle_item in bundle_products -%}
+            {%- liquid
+              assign bundle_product = bundle_item
+              assign bundle_variant = nil
+              if bundle_item.product
+                assign bundle_product = bundle_item.product
+                assign bundle_variant = bundle_item
+              endif
+              assign bundle_image = bundle_variant.featured_image | default: bundle_product.featured_image
+            -%}
             <li class="bundle-contents__card">
-              <a href="{{ bundle_product.url }}" class="bundle-contents__media" tabindex="-1" aria-hidden="true">
-                {%- if bundle_product.featured_image -%}
+              <a href="{{ bundle_item.url }}" class="bundle-contents__media" tabindex="-1" aria-hidden="true">
+                {%- if bundle_image -%}
                   {{
-                    bundle_product.featured_image
+                    bundle_image
                     | image_url: width: 900
                     | image_tag:
                       widths: '300, 450, 600, 900',
@@ -65,11 +74,15 @@
 
               <div class="bundle-contents__body">
                 <h3 class="bundle-contents__title h4">
-                  <a href="{{ bundle_product.url }}">{{ bundle_product.title | escape }}</a>
+                  <a href="{{ bundle_item.url }}">{{ bundle_product.title | escape }}</a>
                 </h3>
 
+                {%- if bundle_variant and bundle_product.has_only_default_variant == false -%}
+                  <p class="bundle-contents__variant">{{ bundle_variant.title | escape }}</p>
+                {%- endif -%}
+
                 {%- if section.settings.show_price -%}
-                  <p class="bundle-contents__price">{{ bundle_product.price | money }}</p>
+                  <p class="bundle-contents__price">{{ bundle_item.price | money }}</p>
                 {%- endif -%}
 
                 {%- if section.settings.description_words > 0 -%}
@@ -84,7 +97,7 @@
                   </p>
                 {%- endif -%}
 
-                <a href="{{ bundle_product.url }}" class="button button--secondary bundle-contents__button">
+                <a href="{{ bundle_item.url }}" class="button button--secondary bundle-contents__button">
                   {{ section.settings.button_label | default: 'Learn more' | escape }}
                   <span class="visually-hidden">about {{ bundle_product.title | escape }}</span>
                 </a>
@@ -166,7 +179,7 @@
       "type": "checkbox",
       "id": "show_savings",
       "label": "Show savings vs buying separately",
-      "info": "Sums each product's lowest price, so only accurate when the bundle contains one of each.",
+      "info": "Sums each item's price (lowest variant price for products), assuming one of each.",
       "default": false
     },
     {

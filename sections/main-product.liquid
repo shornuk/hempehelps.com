@@ -231,17 +231,31 @@
                     <p class="bundle-includes__heading">{{ block.settings.heading | escape }}</p>
                   {%- endif -%}
                   <ul class="bundle-includes__list" role="list">
-                    {%- for bundle_product in bundle_products -%}
+                    {%- for bundle_item in bundle_products -%}
+                      {%- liquid
+                        assign bundle_product = bundle_item
+                        assign bundle_variant = nil
+                        if bundle_item.product
+                          assign bundle_product = bundle_item.product
+                          assign bundle_variant = bundle_item
+                        endif
+                        assign bundle_image = bundle_variant.featured_image | default: bundle_product.featured_image
+                      -%}
                       <li class="bundle-includes__item">
-                        <a href="{{ bundle_product.url }}" class="bundle-includes__link">
-                          {%- if bundle_product.featured_image -%}
+                        <a href="{{ bundle_item.url }}" class="bundle-includes__link">
+                          {%- if bundle_image -%}
                             {{
-                              bundle_product.featured_image
+                              bundle_image
                               | image_url: width: 120
                               | image_tag: loading: 'lazy', alt: bundle_product.title, class: 'bundle-includes__image'
                             }}
                           {%- endif -%}
-                          <span>{{ bundle_product.title | escape }}</span>
+                          <span>
+                            {{- bundle_product.title | escape -}}
+                            {%- if bundle_variant and bundle_product.has_only_default_variant == false %}
+                              ({{ bundle_variant.title | escape }})
+                            {%- endif -%}
+                          </span>
                         </a>
                       </li>
                     {%- endfor -%}
