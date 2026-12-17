@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -49,6 +58,14 @@
             "swatch_shape": "circle"
           }
         },
+        "bundle_includes": {
+          "type": "bundle_includes",
+          "settings": {
+            "heading": "What's included",
+            "products": [],
+            "jump_link_label": "More about each product"
+          }
+        },
         "quantity_selector": {
           "type": "quantity_selector",
           "disabled": true,
@@ -63,6 +80,7 @@
         },
         "collapsible_tab_iCkYBx": {
           "type": "collapsible_tab",
+          "disabled": true,
           "settings": {
             "heading": "Contents",
             "icon": "clipboard",
@@ -74,14 +92,6 @@
           "type": "share",
           "settings": {
             "share_label": "Share"
-          }
-        },
-        "bundle_includes": {
-          "type": "bundle_includes",
-          "settings": {
-            "heading": "What's included",
-            "products": [],
-            "jump_link_label": "More about each product"
           }
         }
       },
@@ -121,6 +131,22 @@
         "enable_video_looping": false,
         "padding_top": 36,
         "padding_bottom": 48
+      }
+    },
+    "bundle_contents": {
+      "type": "bundle-contents",
+      "settings": {
+        "heading": "In this bundle",
+        "heading_size": "h1",
+        "intro": "",
+        "products": [],
+        "description_words": 30,
+        "show_price": false,
+        "show_savings": false,
+        "button_label": "Learn more",
+        "color_scheme": "scheme-db33b1ce-dbae-4802-b0e6-6cb6d3429eac",
+        "padding_top": 36,
+        "padding_bottom": 36
       }
     },
     "custom_liquid_HdJtbc": {
@@ -178,22 +204,6 @@
         "columns_mobile": "2",
         "padding_top": 36,
         "padding_bottom": 28
-      }
-    },
-    "bundle_contents": {
-      "type": "bundle-contents",
-      "settings": {
-        "heading": "In this bundle",
-        "heading_size": "h1",
-        "intro": "",
-        "products": [],
-        "description_words": 30,
-        "show_price": false,
-        "show_savings": false,
-        "button_label": "Learn more",
-        "color_scheme": "scheme-db33b1ce-dbae-4802-b0e6-6cb6d3429eac",
-        "padding_top": 36,
-        "padding_bottom": 36
       }
     }
   },

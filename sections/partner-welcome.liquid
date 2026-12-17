@@ -1,0 +1,194 @@
+{{ 'section-partner-welcome.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  .section-{{ section.id }} .partner-welcome__logo {
+    max-width: {{ section.settings.logo_width | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+
+    .section-{{ section.id }} .partner-welcome__logo {
+      max-width: {{ section.settings.logo_width }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="partner-welcome section-{{ section.id }} color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
+  <div class="page-width">
+    <div class="partner-welcome__inner">
+      {%- liquid
+        assign partner_name = section.settings.partner_name | escape
+        assign has_logo = false
+        if section.settings.logo != blank or section.settings.logo_asset != blank
+          assign has_logo = true
+        endif
+      -%}
+
+      {%- if has_logo -%}
+        <div class="partner-welcome__logo">
+          {%- if section.settings.partner_url != blank -%}
+            <a href="{{ section.settings.partner_url }}" target="_blank" rel="noopener">
+          {%- endif -%}
+          {%- if section.settings.logo != blank -%}
+            {{
+              section.settings.logo
+              | image_url: width: 800
+              | image_tag: alt: partner_name, widths: '200, 400, 600, 800', sizes: '300px'
+            }}
+          {%- else -%}
+            <img
+              src="{{ section.settings.logo_asset | asset_url }}"
+              alt="{{ partner_name }}"
+              width="563"
+              height="163"
+            >
+          {%- endif -%}
+          {%- if section.settings.partner_url != blank -%}
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="partner-welcome__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h1 class="partner-welcome__heading">{{ section.settings.heading | escape }}</h1>
+      {%- endif -%}
+
+      {%- if section.settings.text != blank -%}
+        <div class="partner-welcome__text rte">{{ section.settings.text }}</div>
+      {%- endif -%}
+
+      {%- if section.settings.discount_code != blank -%}
+        <div class="partner-welcome__code">
+          <span class="partner-welcome__code-label">{{ section.settings.discount_label | escape }}</span>
+          <span class="partner-welcome__code-value">{{ section.settings.discount_code | escape }}</span>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Partner welcome",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "partner_name",
+      "label": "Partner name",
+      "info": "Used as the logo alt text",
+      "default": "Planted Community"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Partner logo"
+    },
+    {
+      "type": "text",
+      "id": "logo_asset",
+      "label": "Fallback logo asset",
+      "info": "Theme asset filename used when no logo is picked",
+      "default": "planted-logo.webp"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 80,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "label": "Logo width",
+      "default": 220
+    },
+    {
+      "type": "url",
+      "id": "partner_url",
+      "label": "Partner website",
+      "info": "Optional. Makes the logo a link"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Welcome, Planted Community"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Natural relief, from one community to another"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Great to have you here. Browse the full HEMPE range below.</p>"
+    },
+    {
+      "type": "text",
+      "id": "discount_code",
+      "label": "Discount code",
+      "info": "Optional. Shown as a highlighted code"
+    },
+    {
+      "type": "text",
+      "id": "discount_label",
+      "label": "Discount label",
+      "default": "Use code"
+    },
+    {
+      "type": "header",
+      "content": "Section"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 56
+    }
+  ],
+  "presets": [
+    {
+      "name": "Partner welcome"
+    }
+  ]
+}
+{% endschema %}

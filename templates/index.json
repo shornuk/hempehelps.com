@@ -9,6 +9,54 @@
  */
 {
   "sections": {
+    "hero_jeMRHk": {
+      "type": "hero",
+      "blocks": {
+        "heading_jx4DdK": {
+          "type": "heading",
+          "settings": {
+            "heading": "Black Friday Bundle",
+            "heading_size": "h1"
+          }
+        },
+        "text_bnFLYL": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Black Friday bonus! Buy the HOT + ICE 150ml Muscle & Joint Gel Duo and get SOS Skin Balm and Firming & Toning Gel free.<br/>Ends 30 November.</p>",
+            "text_style": "body"
+          }
+        },
+        "button_WEb4eX": {
+          "type": "button",
+          "settings": {
+            "button_label": "Find out more",
+            "button_link": "shopify://products/black-friday-bundle",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_jx4DdK",
+        "text_bnFLYL",
+        "button_WEb4eX"
+      ],
+      "disabled": true,
+      "name": "Hero",
+      "settings": {
+        "image": "shopify://shop_images/hempe-black-friday-bundle-1269647026.jpg",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "image_first",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "color_scheme": "scheme-d8b74ac0-1607-4212-8b75-fa581019b8ae",
+        "image_behavior": "none",
+        "mobile_content_alignment": "left",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
     "hero_jwhgQx": {
       "type": "hero",
       "blocks": {
@@ -857,6 +905,7 @@
     }
   },
   "order": [
+    "hero_jeMRHk",
     "hero_jwhgQx",
     "1fe29708-4491-4c62-a1ca-4b229f903b40",
     "featured_collection",

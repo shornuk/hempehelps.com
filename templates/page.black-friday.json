@@ -12,19 +12,91 @@
     "responsive_images_7GcQcL": {
       "type": "responsive-images",
       "settings": {
-        "mobile_image": "shopify://shop_images/BlackFriday_Hempe_Mobile_2875_x_3468px_2024_02-01.jpg",
-        "desktop_image": "shopify://shop_images/BlackFriday_Hempe_2875_x_600px_2024_02-01.jpg"
+        "mobile_image": "shopify://shop_images/BlackFriday_Hempe_Mobile_2875-x-3468px_2026_01.jpg",
+        "desktop_image": "shopify://shop_images/BlackFriday_Hempe_2875-x-600px_2026_01.jpg"
       }
     },
     "main": {
       "type": "page-new-default",
+      "disabled": true,
       "settings": {
         "padding_top": 28,
         "padding_bottom": 28
       }
     },
+    "featured_product_n77CUk": {
+      "type": "featured-product",
+      "blocks": {
+        "text_rMGBXw": {
+          "type": "text",
+          "settings": {
+            "text": "{{ section.settings.product.vendor }}",
+            "text_style": "uppercase"
+          }
+        },
+        "title_DFUQRb": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h1"
+          }
+        },
+        "price_XHfNYy": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker_FJjaHW": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "quantity_selector_kVXT3b": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons_xyHptJ": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true
+          }
+        },
+        "share_gN6BWq": {
+          "type": "share",
+          "settings": {
+            "share_label": "Share"
+          }
+        }
+      },
+      "block_order": [
+        "text_rMGBXw",
+        "title_DFUQRb",
+        "price_XHfNYy",
+        "variant_picker_FJjaHW",
+        "quantity_selector_kVXT3b",
+        "buy_buttons_xyHptJ",
+        "share_gN6BWq"
+      ],
+      "name": "t:sections.featured-product.presets.name",
+      "settings": {
+        "product": "black-friday-bundle",
+        "color_scheme": "",
+        "secondary_background": false,
+        "media_size": "medium",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "hide_variants": false,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
     "featured_collection_WiRTMf": {
       "type": "featured-collection",
+      "disabled": true,
       "settings": {
         "title": "",
         "heading_size": "h1",
@@ -55,6 +127,7 @@
   "order": [
     "responsive_images_7GcQcL",
     "main",
+    "featured_product_n77CUk",
     "featured_collection_WiRTMf"
   ]
 }
